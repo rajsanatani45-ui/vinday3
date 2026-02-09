@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Chocolate Day 🍫 | A Sweet Surprise For You</title>
+    <meta name="description" content="A special Propose Day message just for you">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="Chashni Bharat 320 Kbps.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Control Button -->
+    <button class="music-control" id="musicControl" aria-label="Play/Pause Music">
+        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
+        </svg>
+    </button>
+
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-message">
+            <div class="success-icon">🍫</div>
+            <div class="success-text">Welcome, my sweetness...</div>
+        </div>
+    </div>
+
+    <!-- Password Container -->
+    <div class="password-container" id="passwordPage">
+        <div class="password-box">
+            <div class="lock-icon">🍫</div>
+            <h1>A Sweet Surprise Awaits</h1>
+            <p class="subtitle">Enter the secret word to unwrap...</p>
+
+            <div class="input-group">
+                <input type="text" class="password-input" id="passwordInput" placeholder="Enter secret word..."
+                    autocomplete="off">
+            </div>
+
+            <button class="enter-button" id="enterButton">Unwrap 🍭</button>
+
+            <p class="error-message" id="errorMessage">Oops! That's not the secret ingredient. Try again! 🍪</p>
+        </div>
+    </div>
+    <!-- Main Site Container -->
+    <div class="container" id="mainPage" style="display: none; opacity: 0; transition: opacity 1s ease;">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">
+                <span class="title-text">Happy Chocolate Day</span>
+                <span class="ring-emoji">🍫</span>
+            </h1>
+            <p class="subtitle">Life is sweeter with you...</p>
+        </header>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid">
+            <!-- Card 1 -->
+            <div class="card" data-card="1">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">🍯</div>
+                        <h3>Sweet Truth</h3>
+                        <p class="card-hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="quote">"Life is like a box of chocolates,<br>but you are the sweetest one I
+                            picked!"<br><br>
+                            <span class="highlight">You're my favorite flavor! 🍬</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="card" data-card="2">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">🍩</div>
+                        <h3>My Addiction</h3>
+                        <p class="card-hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="quote">Just like chocolate releases endorphins,<br>you release happiness in my
+                            life.<br><br>
+                            <span class="highlight">Addicted to you! ☕</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="card" data-card="3">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">🧁</div>
+                        <h3>Pure Joy</h3>
+                        <p class="card-hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="quote">Every moment with you is as delightful as<br>melting chocolate on the
+                            tongue.<br><br>
+                            <span class="highlight">Pure Bliss ✨</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 4 (Special Message) -->
+            <div class="card" data-card="4">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">🍫</div>
+                        <h3>For You</h3>
+                        <p class="card-hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="romantic">"Some people like dark chocolate, some like milk—<br>
+                            I love you, any mood, any day." ✨<br><br>
+                            <span class="highlight">My Forever Sweetheart �</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 5 (Secret) -->
+            <div class="card secret-card" data-card="secret">
+                <div class="card-inner">
+                    <div class="card-front special-front">
+                        <div class="secret-icon">🎁</div>
+                        <h3 class="secret-title">Sweetest Surprise</h3>
+                        <p class="card-hint glow">Unwrap me...</p>
+                        <div class="sparkles"></div>
+                    </div>
+                    <div class="card-back secret-back">
+                        <div class="proposal-content">
+                            <h2 class="special-ring-title">For My Vini 🍬</h2>
+                            <p class="proposal-message">
+                                You are the chocolate syrup to my ice cream,<br>
+                                The sugar to my tea.<br>
+                                <span class="emphasis">Will you be my chocolate forever?</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 6 -->
+            <div class="card" data-card="5">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">🍪</div>
+                        <h3>Our Bond</h3>
+                        <p class="card-hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="together">Baked with love, frosted with care.<br>
+                            Our love is the perfect recipe.<br><br>
+                            <span class="highlight">Let's stay sweet forever! 🥨</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p class="footer-text">Made with 🍫 and ❤️ for my Vini</p>
+        </footer>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <script src="script.js"></script>
+    <script>
+        // Page elements
+        const passwordPage = document.getElementById('passwordPage');
+        const mainPage = document.getElementById('mainPage');
+        const passwordInput = document.getElementById('passwordInput');
+        const enterButton = document.getElementById('enterButton');
+        const errorMessage = document.getElementById('errorMessage');
+        const successOverlay = document.getElementById('successOverlay');
+        const music = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+
+        const correctPassword = 'vinti';
+
+        function checkPassword() {
+            const enteredPassword = passwordInput.value.toLowerCase().trim();
+            if (enteredPassword === correctPassword) {
+                // Success
+                successOverlay.classList.add('show');
+
+                // Try to play music immediately
+                if (music.paused) {
+                    music.currentTime = 0;
+                    music.play().then(() => {
+                        musicControl.classList.add('playing');
+                    }).catch((e) => console.log('Music play prevented:', e));
+                }
+
+                // Transition
+                setTimeout(() => {
+                    successOverlay.classList.remove('show');
+                    passwordPage.style.display = 'none';
+                    mainPage.style.display = 'block';
+
+                    // Trigger reflow
+                    void mainPage.offsetWidth;
+
+                    mainPage.style.opacity = 1;
+
+                    // Ensure music is playing
+                    if (music.paused) {
+                        music.play().then(() => musicControl.classList.add('playing')).catch(() => { });
+                    }
+                }, 2000);
+            } else {
+                errorMessage.classList.add('show');
+                passwordInput.value = '';
+                passwordInput.focus();
+                setTimeout(() => errorMessage.classList.remove('show'), 3000);
+            }
+        }
+
+        enterButton.addEventListener('click', checkPassword);
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkPassword();
+        });
+        passwordInput.focus();
+
+        // Auto-play trigger helpers
+        // Music will now ONLY play when the user clicks 'Enter' or hits Enter key
+        // after entering the correct password.
+    </script>
+</body>
+
+</html>
